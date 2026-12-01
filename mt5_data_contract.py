@@ -53,6 +53,7 @@ REASON_BITS = {
     "max_concurrent": 1 << 9,
     "risk_stop": 1 << 10,
     "unknown": 1 << 11,
+    "atr_spread_ratio": 1 << 12,
 }
 ALL_REASONS_MASK = sum(REASON_BITS.values())
 
@@ -97,7 +98,7 @@ def validate_config(cfg):
         elif abs(float(value) - float(expected)) > 1e-9:
             errors.append(f"{key}={value}: violates hard lock {expected}")
     numeric_fields = (
-        "min_atr_m5", "max_spread_pips", "breakout_bars_m1", "quiet_tighten_min",
+        "min_atr_m5", "max_spread_pips", "min_atr_spread_ratio", "breakout_bars_m1", "quiet_tighten_min",
         "strict_breakout_bars_m5", "max_concurrent", "max_daily_loss",
         "scan_every_cycles", "loop_sleep_s", "counterfactual_s",
         "summary_every_min", "breakeven_pips", "shadow_every",

@@ -50,8 +50,9 @@ DEFAULT_CONFIG = {
     "breakeven_pips": 1.0,
     "sl_pips": 5.0,
     "timeout_s": 600,
-    "min_atr_m5": 2.0,
-    "max_spread_pips": 1.2,
+    "min_atr_m5": 1.5,
+    "max_spread_pips": 0.6,
+    "min_atr_spread_ratio": 12.0,
     "require_m1_breakout": True,
     "breakout_bars_m1": 5,
     "quiet_tighten_min": 15,
@@ -292,6 +293,9 @@ def scan_symbols(cfg, exclude, quiet_min):
             reasons.append("spread")
         if atr_pips < float(cfg["min_atr_m5"]):
             reasons.append("atr")
+        ratio_min = float(cfg.get("min_atr_spread_ratio", 0.0) or 0.0)
+        if ratio_min > 0 and spread > 0 and atr_pips / spread < ratio_min:
+            reasons.append("atr_spread_ratio")
         if strict:
             look_m5 = int(cfg["strict_breakout_bars_m5"])
             ref5 = m5["df"].iloc[-look_m5:]

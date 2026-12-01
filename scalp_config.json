@@ -1,0 +1,22 @@
+{
+  "target_pips": 3.0,
+  "breakeven_pips": 1.0,
+  "sl_pips": 5.0,
+  "timeout_s": 600,
+  "min_atr_m5": 2.0,
+  "max_spread_pips": 1.2,
+  "require_m1_breakout": true,
+  "breakout_bars_m1": 5,
+  "quiet_tighten_min": 15,
+  "strict_breakout_bars_m5": 20,
+  "require_m15_impulse": true,
+  "max_concurrent": 3,
+  "max_daily_loss": 10.0,
+  "scan_every_cycles": 3,
+  "loop_sleep_s": 2,
+  "counterfactual_s": 900,
+  "summary_every_min": 10,
+  "lot": 0.01,
+  "magic": 20261201,
+  "shadow_every": 10
+}

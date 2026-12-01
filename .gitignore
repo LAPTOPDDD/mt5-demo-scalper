@@ -1,0 +1,29 @@
+# Рабочие данные и артефакты — в репозиторий не попадают
+__pycache__/
+*.pyc
+*.pyo
+
+# журналы и состояние
+*.jsonl
+*.log
+decisions.json
+shadow_journal.json
+journal.json
+journal_history.jsonl
+trades.json
+meta_report*.json
+digest.json
+daemon_heartbeat.json
+scalp_daemon.pid
+scalp_stop.flag
+.digest_state.json
+quarantine.jsonl
+
+# личные файлы, случайно оказавшиеся в папке
+snip_*.jpg
+*.txt
+
+# окружение
+.venv/
+venv/
+.env

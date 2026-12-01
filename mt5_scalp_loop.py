@@ -33,10 +33,14 @@ PID_FILE = BASE / "scalp_daemon.pid"
 HEARTBEAT = BASE / "daemon_heartbeat.json"
 
 MAGIC = dc.MAGIC
-SYMBOLS = (
+# Пары можно менять из scalp_config.json (ключ "symbols") без перезапуска.
+# Отбор — по стоимости спреда: при цели 3 пункта вход дороже 0.4 пункта
+# съедает преимущество целиком.
+DEFAULT_SYMBOLS = (
     "EURUSD", "GBPUSD", "USDJPY", "EURJPY", "GBPJPY", "AUDUSD",
     "USDCAD", "USDCHF", "NZDUSD", "AUDJPY", "EURAUD", "GBPAUD",
 )
+SYMBOLS = list(DEFAULT_SYMBOLS)
 SESSION = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 DEFAULT_CONFIG = {
@@ -597,11 +601,20 @@ def main():
         release_lock()
 
 
+def apply_symbols(cfg):
+    """Список пар берём из конфига, если он там задан."""
+    global SYMBOLS
+    chosen = cfg.get("symbols")
+    if isinstance(chosen, list) and chosen:
+        SYMBOLS = [str(s).upper() for s in chosen]
+
+
 def run():
     cfg, cfg_hash = load_config()
     ok, errors = dc.validate_config(cfg)
     if not ok:
         raise SystemExit("CONFIG GUARD: " + "; ".join(errors))
+    apply_symbols(cfg)
     set_passport(cfg)
     acc = connect()
     if acc is None:
@@ -634,6 +647,7 @@ def run():
                 log_trade(type="config_guard_reject", errors=errors)
                 break
             cfg, cfg_hash = new_cfg, new_hash
+            apply_symbols(cfg)
             set_passport(cfg)
         if mt5.terminal_info() is None:
             acc = connect()
